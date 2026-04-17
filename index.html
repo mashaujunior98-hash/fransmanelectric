@@ -115,13 +115,12 @@
         .nav-links a {
             color: var(--white);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.85rem;
             font-weight: 600;
             position: relative;
             transition: var(--transition);
             text-transform: uppercase;
             letter-spacing: 1px;
-            font-size: 0.85rem;
         }
 
         .nav-links a::after {
@@ -170,6 +169,9 @@
             .nav-links {
                 display: none;
             }
+            .nav-text h1 {
+                font-size: 1.2rem;
+            }
             nav {
                 padding: 1rem;
             }
@@ -202,8 +204,8 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('https://images.unsplash.com/photo-1581092918692-412b2048a8e6?w=1600&h=900&fit=crop') center/cover;
-            opacity: 0.35;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 50%, var(--dark-bg) 100%);
+            opacity: 0.1;
             z-index: 0;
         }
 
@@ -228,6 +230,22 @@
             animation: slideInDown 1.2s ease-out;
         }
 
+        .hero-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            margin: 0 auto 2rem;
+            filter: drop-shadow(0 0 30px rgba(255, 140, 0, 0.45));
+        }
+
+        .hero-logo svg,
+        .hero-logo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
         .hero-subtitle {
             color: var(--orange);
             font-size: 1rem;
@@ -247,15 +265,6 @@
             color: var(--white);
             animation: slideInDown 1s ease-out 0.2s both;
             letter-spacing: 1px;
-        }
-
-        .hero-logo {
-            width: 120px;
-            height: auto;
-            margin: 1.5rem auto;
-            display: block;
-            filter: drop-shadow(0 0 20px rgba(255, 140, 0, 0.4));
-            animation: slideInDown 1s ease-out 0.3s both;
         }
 
         .hero-title span {
@@ -332,48 +341,6 @@
                 opacity: 1;
                 transform: translateY(0);
             }
-        }
-
-        /* Recent Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        .recent-projects {
-            background: var(--dark-2);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .project-item {
-            overflow: hidden;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            transition: var(--transition);
-        }
-
-        .project-item:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(255, 140, 0, 0.2);
-        }
-
-        .project-item img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            transition: var(--transition);
-            cursor: pointer;
-        }
-
-        .project-item:hover img {
-            transform: scale(1.05);
         }
 
         /* Section Styling */
@@ -506,7 +473,7 @@
         .service-card {
             background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(10, 10, 10, 0.9) 100%);
             border: 2px solid var(--orange);
-            padding: 3rem;
+            padding: 3rem 2rem;
             border-radius: 12px;
             text-align: center;
             transition: var(--transition);
@@ -860,6 +827,16 @@
             font-weight: 300;
         }
 
+        .contact-text a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-text a:hover {
+            color: var(--orange);
+        }
+
         .contact-form {
             display: flex;
             flex-direction: column;
@@ -933,6 +910,9 @@
         @media (max-width: 768px) {
             .contact-container {
                 grid-template-columns: 1fr;
+            }
+            section {
+                padding: 4rem 1.5rem;
             }
         }
 
@@ -1015,25 +995,46 @@
             padding-top: 2rem;
         }
 
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
-            section {
-                padding: 4rem 1.5rem;
-            }
-
-            .section-header h2 {
-                font-size: 2rem;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .btn-primary, .btn-secondary {
-                width: 100%;
-            }
-
             .services-grid {
                 grid-template-columns: 1fr;
             }
@@ -1052,107 +1053,6 @@
                 gap: 1rem;
             }
         }
-
-        /* Gallery Modal */
-        .gallery-modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
-            justify-content: center;
-            align-items: center;
-        }
-
-        .gallery-modal .gallery-content {
-            position: relative;
-            max-width: 90%;
-            max-height: 90%;
-        }
-
-        .gallery-modal .gallery-slide img {
-            width: 100%;
-            height: auto;
-            max-height: 80vh;
-            object-fit: contain;
-        }
-
-        .gallery-modal .close {
-            position: absolute;
-            top: 15px;
-            right: 35px;
-            color: #f1f1f1;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-            z-index: 2001;
-        }
-
-        .gallery-modal .close:hover,
-        .gallery-modal .close:focus {
-            color: var(--orange);
-            text-decoration: none;
-        }
-
-        .gallery-modal .prev,
-        .gallery-modal .next {
-            cursor: pointer;
-            position: absolute;
-            top: 50%;
-            width: auto;
-            padding: 16px;
-            margin-top: -50px;
-            color: white;
-            font-weight: bold;
-            font-size: 20px;
-            transition: 0.6s ease;
-            border-radius: 0 3px 3px 0;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        .gallery-modal .next {
-            right: 0;
-            border-radius: 3px 0 0 3px;
-        }
-
-        .gallery-modal .prev:hover,
-        .gallery-modal .next:hover {
-            background-color: rgba(0, 0, 0, 0.8);
-            color: var(--orange);
-        }
-
-        /* Floating WhatsApp Button */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 60px;
-            height: 60px;
-            background: #25d366;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
-            transition: var(--transition);
-            z-index: 1000;
-            text-decoration: none;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
-        }
-
-        .whatsapp-float svg {
-            width: 30px;
-            height: 30px;
-            fill: white;
-        }
     </style>
 </head>
 <body>
@@ -1160,7 +1060,7 @@
     <nav id="navbar">
         <div class="nav-container">
             <a href="#" class="nav-brand">
-                <img src="images/logo.png" alt="Fransman Electric Logo" class="logo-svg">
+                <img src="images/logo.png" alt="Fransman Electric logo" class="logo-svg">
                 <div class="nav-text">
                     <h1>FRANSMAN</h1>
                     <span>Electric</span>
@@ -1182,9 +1082,11 @@
         <div class="hero-image"></div>
         <div class="hero-overlay"></div>
         <div class="hero-content">
+            <div class="hero-logo">
+                <img src="images/logo.png" alt="Fransman Electric logo" class="hero-logo-img">
+            </div>
             <div class="hero-subtitle">Professional Excellence</div>
             <h1 class="hero-title">Power Your <span>Vision</span> Into Reality</h1>
-            <img src="images/logo.png" alt="Fransman Electric Logo" class="hero-logo">
             <p class="hero-description">Award-winning electrical solutions for residential, commercial, and industrial projects. Where precision meets passion. Where expertise becomes power.</p>
             <div class="hero-buttons">
                 <a href="#contact" class="btn-primary">Request a Quote Now</a>
@@ -1192,148 +1094,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Recent Projects Section -->
-    <section class="recent-projects">
-        <div class="section-header">
-            <h2>Our <span>Work</span></h2>
-            <p>Showcasing our electrical installations, maintenance work, and complete project gallery</p>
-        </div>
-        <div class="projects-grid">
-            <div class="project-item">
-                <img src="images/project1.jpg" alt="Project 1" onclick="openGallery(0)">
-            </div>
-            <div class="project-item">
-                <img src="images/project2.jpg" alt="Project 2" onclick="openGallery(1)">
-            </div>
-            <div class="project-item">
-                <img src="images/project3.jpg" alt="Project 3" onclick="openGallery(2)">
-            </div>
-            <div class="project-item">
-                <img src="images/project4.jpg" alt="Project 4" onclick="openGallery(3)">
-            </div>
-            <div class="project-item">
-                <img src="images/project5.jpg" alt="Project 5" onclick="openGallery(4)">
-            </div>
-            <div class="project-item">
-                <img src="images/project6.jpg" alt="Project 6" onclick="openGallery(5)">
-            </div>
-            <div class="project-item">
-                <img src="images/img1.jpg" alt="Work 1" onclick="openGallery(6)">
-            </div>
-            <div class="project-item">
-                <img src="images/img2.jpg" alt="Work 2" onclick="openGallery(7)">
-            </div>
-            <div class="project-item">
-                <img src="images/img3.jpg" alt="Work 3" onclick="openGallery(8)">
-            </div>
-            <div class="project-item">
-                <img src="images/img4.jpg" alt="Work 4" onclick="openGallery(9)">
-            </div>
-            <div class="project-item">
-                <img src="images/img5.jpg" alt="Work 5" onclick="openGallery(10)">
-            </div>
-            <div class="project-item">
-                <img src="images/img6.jpg" alt="Work 6" onclick="openGallery(11)">
-            </div>
-            <div class="project-item">
-                <img src="images/img7.jpg" alt="Work 7" onclick="openGallery(12)">
-            </div>
-            <div class="project-item">
-                <img src="images/img8.jpg" alt="Work 8" onclick="openGallery(13)">
-            </div>
-            <div class="project-item">
-                <img src="images/img9.jpg" alt="Work 9" onclick="openGallery(14)">
-            </div>
-            <div class="project-item">
-                <img src="images/img10.jpg" alt="Work 10" onclick="openGallery(15)">
-            </div>
-            <div class="project-item">
-                <img src="images/img11.jpg" alt="Work 11" onclick="openGallery(16)">
-            </div>
-            <div class="project-item">
-                <img src="images/img12.jpg" alt="Work 12" onclick="openGallery(17)">
-            </div>
-            <div class="project-item">
-                <img src="images/img13.jpg" alt="Work 13" onclick="openGallery(18)">
-            </div>
-            <div class="project-item">
-                <img src="images/img14.jpg" alt="Work 14" onclick="openGallery(19)">
-            </div>
-            <div class="project-item">
-                <img src="images/img15.jpg" alt="Work 15" onclick="openGallery(20)">
-            </div>
-            <div class="project-item">
-                <img src="images/img16.jpg" alt="Work 16" onclick="openGallery(21)">
-            </div>
-            <div class="project-item">
-                <img src="images/img17.jpg" alt="Work 17" onclick="openGallery(22)">
-            </div>
-            <div class="project-item">
-                <img src="images/img18.jpg" alt="Work 18" onclick="openGallery(23)">
-            </div>
-            <div class="project-item">
-                <img src="images/img19.jpg" alt="Work 19" onclick="openGallery(24)">
-            </div>
-            <div class="project-item">
-                <img src="images/img20.jpg" alt="Work 20" onclick="openGallery(25)">
-            </div>
-            <div class="project-item">
-                <img src="images/img21.jpg" alt="Work 21" onclick="openGallery(26)">
-            </div>
-            <div class="project-item">
-                <img src="images/img22.jpg" alt="Work 22" onclick="openGallery(27)">
-            </div>
-            <div class="project-item">
-                <img src="images/img23.jpg" alt="Work 23" onclick="openGallery(28)">
-            </div>
-            <div class="project-item">
-                <img src="images/img24.jpg" alt="Work 24" onclick="openGallery(29)">
-            </div>
-            <div class="project-item">
-                <img src="images/img25.jpg" alt="Work 25" onclick="openGallery(30)">
-            </div>
-            <div class="project-item">
-                <img src="images/img26.jpg" alt="Work 26" onclick="openGallery(31)">
-            </div>
-            <div class="project-item">
-                <img src="images/img27.jpg" alt="Work 27" onclick="openGallery(32)">
-            </div>
-            <div class="project-item">
-                <img src="images/img28.jpg" alt="Work 28" onclick="openGallery(33)">
-            </div>
-            <div class="project-item">
-                <img src="images/img29.jpg" alt="Work 29" onclick="openGallery(34)">
-            </div>
-            <div class="project-item">
-                <img src="images/img30.jpg" alt="Work 30" onclick="openGallery(35)">
-            </div>
-            <div class="project-item">
-                <img src="images/img31.jpg" alt="Work 31" onclick="openGallery(36)">
-            </div>
-            <div class="project-item">
-                <img src="images/img32.jpg" alt="Work 32" onclick="openGallery(37)">
-            </div>
-            <div class="project-item">
-                <img src="images/img33.jpg" alt="Work 33" onclick="openGallery(38)">
-            </div>
-            <div class="project-item">
-                <img src="images/img34.jpg" alt="Work 34" onclick="openGallery(39)">
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Modal -->
-    <div id="gallery-modal" class="gallery-modal">
-        <span class="close" onclick="closeGallery()">&times;</span>
-        <div class="gallery-content">
-            <div class="gallery-slide">
-                <img id="gallery-image" src="" alt="">
-            </div>
-            <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
-            <a class="next" onclick="changeSlide(1)">&#10095;</a>
-        </div>
-    </div>
 
     <!-- About Section -->
     <section class="about" id="about">
@@ -1349,7 +1109,7 @@
                 <p>Our team of certified professionals brings years of experience, cutting-edge technology, and a passion for excellence to every single job.</p>
             </div>
             <div class="about-image">
-                <img src="images/project1.jpg" alt="Professional electrician working with advanced equipment">
+                <img src="images/img10.jpg" alt="Professional electrician working with advanced equipment">
             </div>
         </div>
     </section>
@@ -1469,6 +1229,85 @@
         </div>
     </section>
 
+    <!-- Projects / Gallery -->
+    <section class="gallery" id="portfolio">
+        <div class="section-header">
+            <h2>Recent <span>Projects</span></h2>
+            <p>Showcasing our quality work across diverse residential and commercial installations</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/project1.jpg" alt="Project 1">
+                </div>
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h3>Project 1</h3>
+                        <p>Electrical installation work</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/project2.jpg" alt="Project 2">
+                </div>
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h3>Project 2</h3>
+                        <p>Professional electrical service</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/project3.jpg" alt="Project 3">
+                </div>
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h3>Project 3</h3>
+                        <p>Quality workmanship</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/project4.jpg" alt="Project 4">
+                </div>
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h3>Project 4</h3>
+                        <p>Electrical maintenance</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/project5.jpg" alt="Project 5">
+                </div>
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h3>Project 5</h3>
+                        <p>System installation</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/project6.jpg" alt="Project 6">
+                </div>
+                <div class="gallery-overlay">
+                    <div class="gallery-text">
+                        <h3>Project 6</h3>
+                        <p>Complete electrical solution</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="gallery.html" class="btn-primary">View Full Gallery</a>
+        </div>
+    </section>
+
     <!-- CTA Section -->
     <div class="cta-section">
         <div class="cta-content">
@@ -1496,7 +1335,7 @@
                     </div>
                     <div class="contact-text">
                         <h3>Call Us</h3>
-                        <p>0603570787</p>
+                        <p><a href="tel:+27603570787">+27 (060) 3570-787</a></p>
                     </div>
                 </div>
                 <div class="contact-item">
@@ -1508,15 +1347,15 @@
                     </div>
                     <div class="contact-text">
                         <h3>Email</h3>
-                        <p>hello@fransmanelectric.com</p>
+                        <p><a href="mailto:info@fransmanelectric.com">info@fransmanelectric.com</a></p>
                     </div>
                 </div>
                 <div class="contact-item">
                     <div class="contact-icon">
                         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M20 30 L50 15 L80 30 L80 70 L20 70 Z" fill="none" stroke="#ff8c00" stroke-width="2.5"/>
-                            <path d="M35 45 L50 35 L65 45" fill="none" stroke="#ff8c00" stroke-width="2"/>
-                            <circle cx="50" cy="50" r="3" fill="#ff8c00"/>
+                            <circle cx="50" cy="50" r="35" fill="none" stroke="#ff8c00" stroke-width="2.5"/>
+                            <path d="M50 20 L60 40 L50 50 L40 40 Z" fill="#ff8c00"/>
+                            <circle cx="50" cy="50" r="8" fill="none" stroke="#ff8c00" stroke-width="2"/>
                         </svg>
                     </div>
                     <div class="contact-text">
@@ -1533,7 +1372,7 @@
                     </div>
                     <div class="contact-text">
                         <h3>WhatsApp</h3>
-                        <p><a href="https://wa.me/0603570787" target="_blank" style="color: var(--white); text-decoration: none;">0603570787</a></p>
+                        <p><a href="https://wa.me/27603570787?text=Hello%20Fransman%20Electric%2C%20I%20would%20like%20to%20inquire%20about%20your%20electrical%20services." target="_blank">+27 (060) 3570-787</a></p>
                     </div>
                 </div>
             </div>
@@ -1554,7 +1393,7 @@
                     <label for="message">Message</label>
                     <textarea id="message" name="message" placeholder="Tell us about your project" required></textarea>
                 </div>
-                <button type="submit" class="form-submit">Send Message</button>
+                <button type="submit" class="form-submit">Send via WhatsApp</button>
             </form>
         </div>
     </section>
@@ -1578,6 +1417,14 @@
         </footer-content>
     </footer>
 
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/27603570787?text=Hello%20Fransman%20Electric%2C%20I%20would%20like%20to%20inquire%20about%20your%20electrical%20services." target="_blank" class="whatsapp-float" title="Chat with us on WhatsApp">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="white">
+            <path d="M50 10C27.9 10 10 27.9 10 50c0 6.8 1.7 13.3 4.7 19L10 90l21.5-7C37.7 88.3 43.6 90 50 90c22.1 0 40-17.9 40-40S72.1 10 50 10zm0 74c-6 0-11.9-1.5-17-4.2l-1.2-.7-12.4 4.1 4.1-12.4-.7-1.2C16.5 61.9 15 56 15 50c0-19.3 15.7-35 35-35s35 15.7 35 35-15.7 35-35 35z"/>
+            <path d="M75.5 61.5c-1.2-0.6-7-3.5-8.1-3.9-1-0.4-1.8-0.6-2.6 0.6-0.8 1.2-3 3.9-3.7 4.7-0.7 0.8-1.4 0.9-2.6 0.3-1.2-0.6-5-1.8-9.5-6-3.5-3.1-5.9-7-6.6-8.2-0.7-1.2-0.1-1.9 0.5-2.5 0.5-0.5 1.2-1.4 1.8-2.1 0.6-0.7 0.8-1.2 1.2-2 0.4-0.8 0.2-1.5-0.1-2.1-0.3-0.6-2.6-6.3-3.6-8.6-0.9-2.1-1.9-1.8-2.6-1.8-0.7 0-1.5-0.1-2.3-0.1-0.8 0-2.1 0.3-3.2 1.5-1.1 1.2-4.2 4.1-4.2 10s4.3 11.6 4.9 12.4c0.6 0.8 8.3 12.7 20.1 17.8 2.8 1.2 5 1.9 6.7 2.4 2.8 0.9 5.4 0.8 7.4-0.5 2.3-1.5 7-2.9 8.1-5.7 1.1-2.8 1.1-5.2 0.8-5.7-0.4-0.5-1.2-0.8-2.4-1.4z"/>
+        </svg>
+    </a>
+
     <script>
         // Navbar scroll effect
         const navbar = document.getElementById('navbar');
@@ -1589,19 +1436,33 @@
             }
         });
 
-        // Form submission
+        // Form submission with improved WhatsApp integration
         const form = document.querySelector('.contact-form');
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            // Validate form
+            if (!name || !phone || !email || !message) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Format phone number - remove any non-numeric characters except +
+            let formattedPhone = phone.replace(/\D/g, '');
+            if (!formattedPhone.startsWith('27')) {
+                formattedPhone = '27' + formattedPhone.slice(-9);
+            }
             
             // Create WhatsApp message
-            const whatsappMessage = `Hello Fransman Electric!\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\n\nMessage: ${message}`;
+            const whatsappMessage = `*New Inquiry from Website*\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Email:* ${email}\n\n*Message:*\n${message}`;
             const encodedMessage = encodeURIComponent(whatsappMessage);
-            window.open(`https://wa.me/15551234567?text=${encodedMessage}`, '_blank');
+            
+            // Open WhatsApp with pre-filled message
+            window.open(`https://wa.me/27603570787?text=${encodedMessage}`, '_blank');
             
             // Reset form
             form.reset();
@@ -1610,8 +1471,11 @@
         // Smooth scroll for links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+                const target = document.querySelector(href);
                 if (target) {
                     target.scrollIntoView({
                         behavior: 'smooth',
@@ -1639,95 +1503,6 @@
         document.querySelectorAll('.service-card, .feature-block, .gallery-item').forEach(el => {
             observer.observe(el);
         });
-
-        // Gallery functionality
-        let currentSlide = 0;
-        const images = [
-            'images/project1.jpg',
-            'images/project2.jpg',
-            'images/project3.jpg',
-            'images/project4.jpg',
-            'images/project5.jpg',
-            'images/project6.jpg',
-            'images/img1.jpg',
-            'images/img2.jpg',
-            'images/img3.jpg',
-            'images/img4.jpg',
-            'images/img5.jpg',
-            'images/img6.jpg',
-            'images/img7.jpg',
-            'images/img8.jpg',
-            'images/img9.jpg',
-            'images/img10.jpg',
-            'images/img11.jpg',
-            'images/img12.jpg',
-            'images/img13.jpg',
-            'images/img14.jpg',
-            'images/img15.jpg',
-            'images/img16.jpg',
-            'images/img17.jpg',
-            'images/img18.jpg',
-            'images/img19.jpg',
-            'images/img20.jpg',
-            'images/img21.jpg',
-            'images/img22.jpg',
-            'images/img23.jpg',
-            'images/img24.jpg',
-            'images/img25.jpg',
-            'images/img26.jpg',
-            'images/img27.jpg',
-            'images/img28.jpg',
-            'images/img29.jpg',
-            'images/img30.jpg',
-            'images/img31.jpg',
-            'images/img32.jpg',
-            'images/img33.jpg',
-            'images/img34.jpg'
-        ];
-
-        function openGallery(index) {
-            currentSlide = index;
-            document.getElementById('gallery-modal').style.display = 'flex';
-            document.getElementById('gallery-image').src = images[currentSlide];
-        }
-
-        function closeGallery() {
-            document.getElementById('gallery-modal').style.display = 'none';
-        }
-
-        function changeSlide(direction) {
-            currentSlide += direction;
-            if (currentSlide < 0) currentSlide = images.length - 1;
-            if (currentSlide >= images.length) currentSlide = 0;
-            document.getElementById('gallery-image').src = images[currentSlide];
-        }
-
-        // Close modal when clicking outside
-        document.getElementById('gallery-modal').addEventListener('click', function(event) {
-            if (event.target === this) {
-                closeGallery();
-            }
-        });
-
-        // Keyboard navigation
-        document.addEventListener('keydown', function(event) {
-            if (document.getElementById('gallery-modal').style.display === 'flex') {
-                if (event.key === 'ArrowLeft') {
-                    changeSlide(-1);
-                } else if (event.key === 'ArrowRight') {
-                    changeSlide(1);
-                } else if (event.key === 'Escape') {
-                    closeGallery();
-                }
-            }
-        });
     </script>
-
-    <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/0603570787" target="_blank" class="whatsapp-float">
-        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16.004 0C7.174 0 0 7.176 0 16c0 2.236.592 4.354 1.638 6.29L.009 32l9.755-2.56C11.294 30.825 13.594 31.5 16.004 31.5c8.83 0 16-7.176 16-16S24.834 0 16.004 0zm8.28 22.48c-.37.92-2.05 1.75-3.38 1.94-.29.04-.53.06-.77.06-.99 0-2.11-.29-3.02-.78-3.09-1.67-5.1-5.82-5.1-9.96 0-.55.08-1.06.22-1.54.37-.99 1.38-1.69 2.39-1.69.29 0 .55.04.77.11 1.78.59 3.02 2.27 3.02 4.11 0 1.78-1.46 3.23-3.25 3.23-.29 0-.59-.04-.85-.11-.92-.26-1.69-.96-2.2-1.78-.11-.18-.18-.37-.18-.59 0-.55.44-.99.99-.99.18 0 .33.04.48.11.7.33 1.5.55 2.31.55 2.27 0 4.11-1.83 4.11-4.11 0-1.31-.59-2.46-1.54-3.23-.33-.26-.7-.44-1.13-.55-.18-.04-.33-.06-.48-.06-.92 0-1.69.7-1.91 1.61-.04.11-.06.22-.06.33 0 .44.33.81.77.81.11 0 .22-.04.29-.06.55-.22 1.02-.33 1.54-.33 1.78 0 3.23 1.42 3.23 3.16 0 .59-.15 1.13-.44 1.61z"/>
-        </svg>
-    </a>
 </body>
 </html>
